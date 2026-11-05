@@ -1,16 +1,9 @@
-
 import re
 from pathlib import Path
 from datetime import datetime
-
 import h5py
 import numpy as np
 import pandas as pd
-
-
-# ============================================================
-# CONFIGURATION
-# ============================================================
 
 INPUT_DIR = Path("data/raw/rainfall")
 OUTPUT_DIR = Path("data/processed/rainfall")
@@ -26,24 +19,12 @@ MONTH_NAMES = {
     2: "February",
     3: "March",
     4: "April",
-    5: "May",
-    6: "June",
-    7: "July",
-    8: "August",
-    9: "September",
-    10: "October",
-    11: "November",
-    12: "December",
 }
 
 FILENAME_PATTERN = re.compile(
     r"GPMMRG_MAP_(\d{10})_H_L3S_MCH_03F\.h5$"
 )
 
-
-# ============================================================
-# FIND AND SORT ALL HDF5 FILES
-# ============================================================
 
 def get_timestamp(file_path):
     """Extract observation time from the MOSDAC filename."""
@@ -92,11 +73,6 @@ def main():
         print("No matching 2025 HDF5 files found.")
         return
 
-    # --------------------------------------------------------
-    # Rebuild output CSVs from the source files.
-    # This prevents duplicate records when rerunning the script.
-    # Only existing monthly rainfall.csv files are replaced.
-    # --------------------------------------------------------
 
     for month_name in MONTH_NAMES.values():
         output_file = OUTPUT_DIR / month_name / "rainfall.csv"
@@ -104,9 +80,6 @@ def main():
         if output_file.exists():
             output_file.unlink()
 
-    # --------------------------------------------------------
-    # Cached study-area grid information
-    # --------------------------------------------------------
 
     grid_mask = None
     grid_latitudes = None
@@ -117,16 +90,12 @@ def main():
     failed = 0
     failure_log = []
 
-    # --------------------------------------------------------
-    # Process files one at a time
-    # --------------------------------------------------------
-
+  
     for index, (timestamp, file_path) in enumerate(files, start=1):
 
         try:
             with h5py.File(file_path, "r") as h5:
 
-                # Check required datasets.
                 required = [
                     "Grid/Latitude",
                     "Grid/Longitude",
@@ -139,7 +108,7 @@ def main():
                             f"Missing dataset: {dataset_name}"
                         )
 
-                # Read the geographic grid once.
+                
                 if grid_mask is None:
 
                     lat = h5["Grid/Latitude"][:]
@@ -171,7 +140,6 @@ def main():
 
                     del lat, lon
 
-                # Read the gauge-adjusted rainfall grid.
                 rainfall_dataset = h5[
                     "Grid/hourlyPrecipRateGC"
                 ]
@@ -184,11 +152,8 @@ def main():
 
                 rainfall_grid = rainfall_dataset[:]
 
-                # Extract only study-area pixels.
                 values = rainfall_grid[grid_mask]
 
-                # Preserve zero rainfall, but mark invalid values
-                # as missing rather than treating them as zero.
                 valid = np.isfinite(values) & (values > -9999)
 
                 values = values.astype(np.float32, copy=True)
@@ -196,10 +161,7 @@ def main():
 
                 del rainfall_grid
 
-            # ------------------------------------------------
-            # Create the output table for this observation time.
-            # ------------------------------------------------
-
+            
             month_name = MONTH_NAMES[timestamp.month]
 
             month_dir = OUTPUT_DIR / month_name
@@ -216,7 +178,7 @@ def main():
                 "rainfall_rate_mm_hr": values,
             })
 
-            # Append the extracted pixels for this hour.
+            
             result.to_csv(
                 output_file,
                 mode="a",
@@ -248,10 +210,6 @@ def main():
                 f"[ERROR] {file_path.name}: {error}"
             )
 
-    # --------------------------------------------------------
-    # Save failure report
-    # --------------------------------------------------------
-
     failure_file = OUTPUT_DIR / "failed_files.txt"
 
     if failure_log:
@@ -261,10 +219,6 @@ def main():
         )
     elif failure_file.exists():
         failure_file.unlink()
-
-    # --------------------------------------------------------
-    # Final report
-    # --------------------------------------------------------
 
     print()
     print("=" * 70)
@@ -297,5 +251,4 @@ def main():
     print("=" * 70)
 
 
-if __name__ == "__main__":
-    main()
+main()
