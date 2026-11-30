@@ -1,5 +1,3 @@
-
-import os
 from pathlib import Path
 
 import joblib
@@ -36,17 +34,11 @@ st.set_page_config(
 # 2. CUSTOM DASHBOARD THEME
 # ============================================================
 
-
-# ============================================================
-# 2. CUSTOM DASHBOARD THEME
-# ============================================================
-
 st.markdown("""
 <style>
 
 /* ============================================================
-   0. FORCE LIGHT SCHEME (stops dark-mode browsers/themes from
-      turning text white on the light backgrounds below)
+   0. FORCE LIGHT SCHEME
 ============================================================ */
 
 :root,
@@ -79,7 +71,7 @@ st.markdown("""
 
 
 /* ============================================================
-   2. SIDEBAR
+   2. SIDEBAR (plain navigation text, no highlight boxes)
 ============================================================ */
 
 [data-testid="stSidebar"],
@@ -95,7 +87,6 @@ st.markdown("""
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] span,
-[data-testid="stSidebar"] div,
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
@@ -110,31 +101,36 @@ st.markdown("""
     color: #FFFFFF !important;
 }
 
-/* Sidebar navigation */
+/* Navigation items: no box, no background, in any state */
+[data-testid="stSidebar"] [role="radiogroup"] label,
+[data-testid="stSidebar"] [role="radiogroup"] label:hover,
+[data-testid="stSidebar"] [role="radiogroup"] label:focus,
+[data-testid="stSidebar"] [role="radiogroup"] label:active,
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked),
+[data-testid="stSidebar"] [role="radiogroup"] label > div,
+[data-testid="stSidebar"] [role="radiogroup"] label > div:hover,
+[data-testid="stSidebar"] [role="radiogroup"] label [data-testid="stMarkdownContainer"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 4px 0 !important;
+    border: none !important;
+}
+
 [data-testid="stSidebar"] [role="radiogroup"] label,
 [data-testid="stSidebar"] [role="radiogroup"] label * {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] label {
-    background-color: transparent !important;
-    border-radius: 8px;
-    padding: 8px;
-    transition: background-color 0.2s ease;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background-color: #1D4466 !important;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-    background-color: #087E8B !important;
-}
-
-/* Radio circle */
-[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
-    border-color: #FFFFFF !important;
+/* Selected item is shown only by bolder text */
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {
+    font-weight: 700 !important;
 }
 
 
@@ -153,10 +149,7 @@ st.markdown("""
 }
 
 [data-testid="stAppViewContainer"] p,
-[data-testid="stAppViewContainer"] li,
-[data-testid="stAppViewContainer"] ol,
-[data-testid="stAppViewContainer"] ul,
-[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] {
+[data-testid="stAppViewContainer"] li {
     color: #334E68 !important;
     -webkit-text-fill-color: #334E68 !important;
 }
@@ -190,7 +183,6 @@ st.markdown("""
     padding: 12px;
 }
 
-/* Nested containers should not stack extra borders/padding */
 [data-testid="stVerticalBlockBorderWrapper"]
 [data-testid="stVerticalBlockBorderWrapper"] {
     background-color: transparent !important;
@@ -264,7 +256,6 @@ st.markdown("""
     border: 1px solid #9BB7C8 !important;
 }
 
-/* Selectbox */
 [data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     color: #000000 !important;
@@ -283,7 +274,6 @@ st.markdown("""
     color: #123B5D !important;
 }
 
-/* Dropdown popover (rendered outside the app container) */
 [data-baseweb="popover"],
 [data-baseweb="popover"] > div,
 [data-baseweb="menu"],
@@ -303,7 +293,6 @@ st.markdown("""
     background-color: #DCEBFA !important;
 }
 
-/* Number input +/- buttons */
 .stNumberInput button {
     color: #123B5D !important;
     background-color: #FFFFFF !important;
@@ -319,7 +308,6 @@ st.markdown("""
     background-color: #DCEBFA !important;
 }
 
-/* Widget labels */
 .stTextInput label,
 .stNumberInput label,
 .stSelectbox label,
@@ -361,7 +349,6 @@ st.markdown("""
     border-radius: 10px;
 }
 
-/* Charts / maps */
 [data-testid="stArrowVegaLiteChart"],
 [data-testid="stDeckGlJsonChart"] {
     background-color: #FFFFFF !important;
@@ -398,12 +385,6 @@ hr {
 [data-testid="stException"] * {
     color: #5C1A1A !important;
     -webkit-text-fill-color: #5C1A1A !important;
-}
-
-/* Badges (st.badge) keep their own colors */
-[data-testid="stBadge"],
-[data-testid="stBadge"] * {
-    -webkit-text-fill-color: currentColor !important;
 }
 
 
@@ -457,7 +438,7 @@ hr {
 
 
 /* ============================================================
-   11. PREDICTION CATEGORY BOXES
+   11. PREDICTION CATEGORY BOXES (home page)
 ============================================================ */
 
 .st-key-high_potential,
@@ -484,7 +465,6 @@ hr {
     padding: 18px !important;
 }
 
-/* Inner wrappers must not paint white over the colored box */
 .st-key-high_potential [data-testid="stVerticalBlockBorderWrapper"],
 .st-key-medium_potential [data-testid="stVerticalBlockBorderWrapper"],
 .st-key-low_potential [data-testid="stVerticalBlockBorderWrapper"] {
@@ -492,7 +472,6 @@ hr {
     border: none !important;
 }
 
-/* Category headings */
 .st-key-high_potential h1,
 .st-key-high_potential h2,
 .st-key-high_potential h3,
@@ -507,7 +486,6 @@ hr {
     font-weight: 700 !important;
 }
 
-/* Category descriptions */
 .st-key-high_potential p,
 .st-key-medium_potential p,
 .st-key-low_potential p {
@@ -517,7 +495,7 @@ hr {
 
 
 /* ============================================================
-   12. GROUNDWATER PREDICTION NAVIGATION BOX
+   12. HOME PAGE NAVIGATION HINT (small colored box)
 ============================================================ */
 
 .st-key-prediction_navigation,
@@ -525,7 +503,7 @@ hr {
     background-color: #DCEBFA !important;
     border: 1px solid #B5D1ED !important;
     border-radius: 10px !important;
-    padding: 18px !important;
+    padding: 12px 18px !important;
 }
 
 .st-key-prediction_navigation p,
@@ -533,11 +511,145 @@ hr {
 .st-key-prediction_navigation span {
     color: #123B5D !important;
     -webkit-text-fill-color: #123B5D !important;
+    font-size: 0.9rem !important;
     font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+
+/* ============================================================
+   13. PREDICTION RESULT BOX (colored by class) + PILL
+============================================================ */
+
+.st-key-result_high,
+.st-key-result_high[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #D9F3E5 !important;
+    border: 1px solid #A8DFC0 !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-result_medium,
+.st-key-result_medium[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFF3CD !important;
+    border: 1px solid #F0D98C !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-result_low,
+.st-key-result_low[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FCE4E4 !important;
+    border: 1px solid #E8B5B5 !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-result_other,
+.st-key-result_other[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #DCEBFA !important;
+    border: 1px solid #B5D1ED !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-result_high [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-result_medium [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-result_low [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-result_other [data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.st-key-result_high h1, .st-key-result_high h2, .st-key-result_high h3,
+.st-key-result_medium h1, .st-key-result_medium h2, .st-key-result_medium h3,
+.st-key-result_low h1, .st-key-result_low h2, .st-key-result_low h3,
+.st-key-result_other h1, .st-key-result_other h2, .st-key-result_other h3 {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+    font-weight: 700 !important;
+}
+
+.st-key-result_high p, .st-key-result_high strong,
+.st-key-result_medium p, .st-key-result_medium strong,
+.st-key-result_low p, .st-key-result_low strong,
+.st-key-result_other p, .st-key-result_other strong {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+}
+
+.result-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 4px 0 10px 0;
+}
+
+.pill-high {
+    background-color: #146B3A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.pill-medium {
+    background-color: #8A5A00 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.pill-low {
+    background-color: #A12A2A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.pill-other {
+    background-color: #174A7E !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+
+/* ============================================================
+   14. PREDICTION LIMITATION BOX
+============================================================ */
+
+.st-key-prediction_limitation,
+.st-key-prediction_limitation[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFF3CD !important;
+    border: 1px solid #F0D98C !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-prediction_limitation [data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.st-key-prediction_limitation p {
+    color: #4A3500 !important;
+    -webkit-text-fill-color: #4A3500 !important;
+}
+
+.limitation-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    background-color: #8A5A00 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
+
 # ============================================================
 # 3. MODEL LOADING
 # ============================================================
@@ -572,20 +684,14 @@ def find_model(obj, visited=None):
 
             if key in obj:
 
-                result = find_model(
-                    obj[key],
-                    visited
-                )
+                result = find_model(obj[key], visited)
 
                 if result is not None:
                     return result
 
         for value in obj.values():
 
-            result = find_model(
-                value,
-                visited
-            )
+            result = find_model(value, visited)
 
             if result is not None:
                 return result
@@ -594,10 +700,7 @@ def find_model(obj, visited=None):
 
         for value in obj:
 
-            result = find_model(
-                value,
-                visited
-            )
+            result = find_model(value, visited)
 
             if result is not None:
                 return result
@@ -737,12 +840,7 @@ def load_dataset():
 # 5. HAVERSINE DISTANCE
 # ============================================================
 
-def haversine(
-    lat1,
-    lon1,
-    lat2,
-    lon2
-):
+def haversine(lat1, lon1, lat2, lon2):
 
     earth_radius = 6371.0
 
@@ -762,11 +860,7 @@ def haversine(
         * np.sin(dlon / 2) ** 2
     )
 
-    a = np.clip(
-        a,
-        0.0,
-        1.0
-    )
+    a = np.clip(a, 0.0, 1.0)
 
     distance = (
         2
@@ -785,21 +879,15 @@ def get_model_features(model):
 
     if hasattr(model, "booster_"):
 
-        features = list(
-            model.booster_.feature_name()
-        )
+        features = list(model.booster_.feature_name())
 
     elif hasattr(model, "feature_names_in_"):
 
-        features = list(
-            model.feature_names_in_
-        )
+        features = list(model.feature_names_in_)
 
     elif hasattr(model, "feature_name_"):
 
-        features = list(
-            model.feature_name_
-        )
+        features = list(model.feature_name_)
 
     else:
 
@@ -863,17 +951,9 @@ def build_prediction_features(
 
     lag_1 = history[-1]
 
-    lag_2 = (
-        history[-2]
-        if len(history) >= 2
-        else np.nan
-    )
+    lag_2 = history[-2] if len(history) >= 2 else np.nan
 
-    lag_3 = (
-        history[-3]
-        if len(history) >= 3
-        else np.nan
-    )
+    lag_3 = history[-3] if len(history) >= 3 else np.nan
 
     previous_change = (
         lag_1 - lag_2
@@ -881,13 +961,9 @@ def build_prediction_features(
         else np.nan
     )
 
-    rolling_mean_3 = np.mean(
-        history[-3:]
-    )
+    rolling_mean_3 = np.mean(history[-3:])
 
-    rolling_mean_6 = np.mean(
-        history[-6:]
-    )
+    rolling_mean_6 = np.mean(history[-6:])
 
     rolling_std_3 = (
         np.std(history[-3:], ddof=1)
@@ -908,13 +984,9 @@ def build_prediction_features(
 
     month = prediction_date.month
 
-    month_sin = np.sin(
-        2 * np.pi * month / 12
-    )
+    month_sin = np.sin(2 * np.pi * month / 12)
 
-    month_cos = np.cos(
-        2 * np.pi * month / 12
-    )
+    month_cos = np.cos(2 * np.pi * month / 12)
 
     input_features = {
 
@@ -922,15 +994,9 @@ def build_prediction_features(
 
         "Longitude": longitude,
 
-        "elevation_m": latest_record.get(
-            "elevation_m",
-            np.nan
-        ),
+        "elevation_m": latest_record.get("elevation_m", np.nan),
 
-        "slope_degrees": latest_record.get(
-            "slope_degrees",
-            np.nan
-        ),
+        "slope_degrees": latest_record.get("slope_degrees", np.nan),
 
         "month_sin": month_sin,
 
@@ -956,8 +1022,7 @@ def build_prediction_features(
 
         "gw_level_rolling_std_3": rolling_std_3,
 
-        "days_since_previous_measurement":
-            days_since_previous,
+        "days_since_previous_measurement": days_since_previous,
 
         "rainfall_30d_total_mm": latest_record.get(
             "rainfall_30d_total_mm",
@@ -986,9 +1051,7 @@ def prepare_model_input(
     feature_names
 ):
 
-    X = pd.DataFrame(
-        [input_features]
-    )
+    X = pd.DataFrame([input_features])
 
     missing_features = [
         feature
@@ -1016,18 +1079,10 @@ def prepare_model_input(
         if feature in ["District", "Block"]
     ]
 
-    booster = getattr(
-        model,
-        "booster_",
-        None
-    )
+    booster = getattr(model, "booster_", None)
 
     pandas_categories = (
-        getattr(
-            booster,
-            "pandas_categorical",
-            None
-        )
+        getattr(booster, "pandas_categorical", None)
         if booster is not None
         else None
     )
@@ -1066,9 +1121,7 @@ def prepare_model_input(
 
             for column in categorical_features:
 
-                X[column] = X[column].astype(
-                    "category"
-                )
+                X[column] = X[column].astype("category")
 
     return X
 
@@ -1120,19 +1173,13 @@ def predict_groundwater(
         station_locations["Longitude"].to_numpy()
     )
 
-    nearest_index = (
-        station_locations["distance_km"].idxmin()
-    )
+    nearest_index = station_locations["distance_km"].idxmin()
 
-    nearest_station = station_locations.loc[
-        nearest_index
-    ]
+    nearest_station = station_locations.loc[nearest_index]
 
     station_code = nearest_station["Station Code"]
 
-    distance_km = float(
-        nearest_station["distance_km"]
-    )
+    distance_km = float(nearest_station["distance_km"])
 
     station_data = df[
         df["Station Code"] == station_code
@@ -1186,13 +1233,8 @@ def predict_groundwater(
         )
 
     probability_dict = {
-
         str(label): float(probability)
-
-        for label, probability in zip(
-            classes,
-            probabilities
-        )
+        for label, probability in zip(classes, probabilities)
     }
 
     if not np.isclose(
@@ -1213,13 +1255,9 @@ def predict_groundwater(
 
         "distance_km": distance_km,
 
-        "reference_latitude": float(
-            nearest_station["Latitude"]
-        ),
+        "reference_latitude": float(nearest_station["Latitude"]),
 
-        "reference_longitude": float(
-            nearest_station["Longitude"]
-        ),
+        "reference_longitude": float(nearest_station["Longitude"]),
 
         "prediction_date": prediction_date,
 
@@ -1354,7 +1392,6 @@ def home_page():
 
     st.divider()
 
-    
     st.header("Prediction Categories")
 
     col1, col2, col3 = st.columns(3)
@@ -1461,12 +1498,18 @@ def home_page():
 
     st.divider()
 
-    st.subheader(
-        "Navigate to Groundwater Prediction to estimate "
-        "groundwater potential for a selected location."
-    )
+    # Small colored box instead of a large subheading
+    with st.container(key="prediction_navigation"):
+
+        st.markdown(
+            "Navigate to Groundwater Prediction to estimate "
+            "groundwater potential for a selected location."
+        )
 
 
+# ============================================================
+# 11. PREDICTION RESULT DISPLAY
+# ============================================================
 
 def display_prediction_result(result):
 
@@ -1475,21 +1518,19 @@ def display_prediction_result(result):
     st.subheader("Prediction Result")
     prediction = result["prediction"]
 
-    color_map = {
-        "High": "green",
-        "Medium": "orange",
-        "Low": "red"
-    }
+    level = prediction.strip().lower()
 
-    prediction_color = color_map.get(prediction, "#334E68")
+    if level not in ("high", "medium", "low"):
+        level = "other"
 
-    with st.container(border=True):
+    with st.container(border=True, key=f"result_{level}"):
 
         st.subheader("Prediction Result")
 
-        st.badge(
-            f"{prediction} Groundwater Potential",
-            color=prediction_color
+        st.markdown(
+            f'<span class="result-pill pill-{level}">'
+            f'{prediction} Groundwater Potential</span>',
+            unsafe_allow_html=True
         )
 
         st.write(
@@ -1542,16 +1583,11 @@ def display_prediction_result(result):
 
     probability_df = pd.DataFrame({
 
-        "Class": list(
-            result["probabilities"].keys()
-        ),
+        "Class": list(result["probabilities"].keys()),
 
         "Probability (%)": [
-
             value * 100
-
             for value in result["probabilities"].values()
-
         ]
     })
 
@@ -1598,11 +1634,11 @@ def display_prediction_result(result):
 
     st.divider()
 
-    with st.container(border=True):
+    with st.container(border=True, key="prediction_limitation"):
 
-        st.badge(
-            "Prediction Limitation",
-            color="orange"
+        st.markdown(
+            '<span class="limitation-pill">Prediction Limitation</span>',
+            unsafe_allow_html=True
         )
 
         st.write(
@@ -1621,6 +1657,7 @@ def display_prediction_result(result):
             "interpreted as calibrated confidence estimates "
             "unless probability calibration has been evaluated."
         )
+
 
 # ============================================================
 # 12. GROUNDWATER PREDICTION PAGE
@@ -1691,14 +1728,9 @@ def prediction_page(model, df):
 
     if submitted:
 
-        st.session_state.pop(
-            "prediction_result",
-            None
-        )
+        st.session_state.pop("prediction_result", None)
 
-        with st.spinner(
-            "Analyzing the selected location..."
-        ):
+        with st.spinner("Analyzing the selected location..."):
 
             try:
 
@@ -1711,9 +1743,7 @@ def prediction_page(model, df):
                     block=block
                 )
 
-                st.session_state[
-                    "prediction_result"
-                ] = result
+                st.session_state["prediction_result"] = result
 
             except Exception as error:
 
@@ -1747,7 +1777,6 @@ def developers_page():
 
     st.divider()
 
-    # Developer information
     developers = [
 
         {
@@ -1788,7 +1817,6 @@ def developers_page():
 
     ]
 
-    # Two developer cards per row
     for i in range(0, len(developers), 2):
 
         columns = st.columns(2)
@@ -1802,16 +1830,12 @@ def developers_page():
 
                 with st.container(border=True):
 
-                    # Generate initials automatically
                     initials = "".join(
                         word[0]
                         for word in developer["name"].split()[:2]
                     )
 
-                    # Avatar and developer details
-                    avatar_col, details_col = st.columns(
-                        [1, 3]
-                    )
+                    avatar_col, details_col = st.columns([1, 3])
 
                     with avatar_col:
 
@@ -1826,13 +1850,9 @@ def developers_page():
 
                     with details_col:
 
-                        st.subheader(
-                            developer["name"]
-                        )
+                        st.subheader(developer["name"])
 
-                        st.caption(
-                            f"USN: {developer['usn']}"
-                        )
+                        st.caption(f"USN: {developer['usn']}")
 
                         if developer["role"] == "Lead Developer":
 
@@ -1858,7 +1878,6 @@ def developers_page():
 
                     st.divider()
 
-                    # Email
                     st.markdown(
                         f"**Email:** [{developer['email']}]"
                         f"(mailto:{developer['email']})"
@@ -1880,9 +1899,7 @@ def developers_page():
 
                         else:
 
-                            st.caption(
-                                "GitHub not added"
-                            )
+                            st.caption("GitHub not added")
 
                     with linkedin_col:
 
@@ -1896,11 +1913,8 @@ def developers_page():
 
                         else:
 
-                            st.caption(
-                                "LinkedIn not added"
-                            )
+                            st.caption("LinkedIn not added")
 
-    # Project information
     st.divider()
 
     st.subheader("Project Details")
@@ -1957,21 +1971,18 @@ def main():
         ]
     )
 
-    # Developers page
     if page == "Developers":
 
         developers_page()
 
         return
 
-    # Home page
     if page == "Home":
 
         home_page()
 
         return
 
-    # Load resources for prediction
     try:
 
         model = load_model()
@@ -1991,7 +2002,6 @@ def main():
 
         st.stop()
 
-    # Prediction page
     if page == "Groundwater Prediction":
 
         prediction_page(
