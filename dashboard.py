@@ -1302,7 +1302,7 @@ def home_page():
 
     st.divider()
 
-    st.info(
+    st.subheader(
         "Navigate to Groundwater Prediction to estimate "
         "groundwater potential for a selected location."
     )
@@ -1322,7 +1322,7 @@ def display_prediction_result(result):
         "Low": "red"
     }
 
-    prediction_color = color_map.get(prediction, "gray")
+    prediction_color = color_map.get(prediction, "#334E68")
 
     with st.container(border=True):
 
