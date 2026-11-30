@@ -45,7 +45,7 @@ st.markdown("""
 <style>
 
 /* ============================================================
-   MAIN APPLICATION
+   1. MAIN APPLICATION
 ============================================================ */
 
 .stApp,
@@ -59,69 +59,82 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
+
 /* ============================================================
-   SIDEBAR
+   2. SIDEBAR
 ============================================================ */
 
 [data-testid="stSidebar"] {
     background-color: #102A43 !important;
 }
 
-/* Sidebar headings and markdown */
+/* All sidebar headings and text */
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3,
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #FFFFFF !important;
-}
-
-/* Sidebar navigation text */
-[data-testid="stSidebar"] [role="radiogroup"] label,
-[data-testid="stSidebar"] [role="radiogroup"] label *,
-[data-testid="stSidebar"] [role="radiogroup"] p,
-[data-testid="stSidebar"] [role="radiogroup"] span {
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Sidebar navigation spacing */
+/* Sidebar navigation */
+[data-testid="stSidebar"] [role="radiogroup"] label,
+[data-testid="stSidebar"] [role="radiogroup"] label * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
 [data-testid="stSidebar"] [role="radiogroup"] label {
     background-color: transparent !important;
     border-radius: 8px;
     padding: 8px;
 }
 
+
 /* ============================================================
-   MAIN HEADINGS AND TEXT
+   3. MAIN HEADINGS AND TEXT
 ============================================================ */
 
-h1, h2, h3 {
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4 {
     color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
 }
 
-.stApp p {
-    color: #334E68;
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] li {
+    color: #334E68 !important;
+    -webkit-text-fill-color: #334E68 !important;
 }
+
+[data-testid="stAppViewContainer"] strong,
+[data-testid="stAppViewContainer"] b {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+}
+
 
 /* ============================================================
-   CARDS AND CONTAINERS
+   4. CARDS AND CONTAINERS
 ============================================================ */
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #FFFFFF;
+    background-color: #FFFFFF !important;
     border: 1px solid #D5E5ED;
     border-radius: 12px;
     padding: 12px;
 }
 
+
 /* ============================================================
-   ALL BUTTONS
+   5. BUTTONS
 ============================================================ */
 
-/* Standard buttons, form submit buttons and social link buttons */
 .stButton > button,
 .stFormSubmitButton > button,
 [data-testid="stFormSubmitButton"] button,
@@ -136,7 +149,6 @@ h1, h2, h3 {
     transition: background-color 0.2s ease;
 }
 
-/* Force button text and nested elements to remain visible */
 .stButton > button *,
 .stFormSubmitButton > button *,
 [data-testid="stFormSubmitButton"] button *,
@@ -146,31 +158,26 @@ h1, h2, h3 {
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Button hover */
 .stButton > button:hover,
 .stFormSubmitButton > button:hover,
 [data-testid="stFormSubmitButton"] button:hover,
 [data-testid="stLinkButton"] a:hover,
 .stLinkButton a:hover {
     background-color: #05616B !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
     border-color: #05616B !important;
 }
 
-/* Button focus */
 .stButton > button:focus,
 .stFormSubmitButton > button:focus,
 [data-testid="stFormSubmitButton"] button:focus,
 [data-testid="stLinkButton"] a:focus {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
     outline: 2px solid #56B4C0 !important;
     outline-offset: 2px;
 }
 
+
 /* ============================================================
-   INPUT FIELDS
+   6. INPUT FIELDS
 ============================================================ */
 
 .stTextInput input,
@@ -185,20 +192,17 @@ h1, h2, h3 {
     border-radius: 6px;
 }
 
-/* Selectbox */
 [data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     color: #000000 !important;
 }
 
-/* Selected dropdown text */
 [data-baseweb="select"] input,
 [data-baseweb="select"] span {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
 }
 
-/* Dropdown options */
 [data-baseweb="menu"] {
     background-color: #FFFFFF !important;
 }
@@ -207,13 +211,11 @@ h1, h2, h3 {
     color: #000000 !important;
 }
 
-/* Number input buttons */
 .stNumberInput button {
     color: #000000 !important;
     background-color: #FFFFFF !important;
 }
 
-/* Input labels */
 .stTextInput label,
 .stNumberInput label,
 .stSelectbox label,
@@ -221,36 +223,40 @@ h1, h2, h3 {
     color: #123B5D !important;
 }
 
+
 /* ============================================================
-   METRICS AND DATAFRAMES
+   7. METRICS AND DATAFRAMES
 ============================================================ */
 
 [data-testid="stMetric"] {
-    background-color: #FFFFFF;
+    background-color: #FFFFFF !important;
     border: 1px solid #D5E5ED;
     padding: 15px;
     border-radius: 10px;
 }
 
 [data-testid="stDataFrame"] {
-    background-color: #FFFFFF;
+    background-color: #FFFFFF !important;
     border-radius: 10px;
 }
 
+
 /* ============================================================
-   DIVIDERS AND CAPTIONS
+   8. DIVIDERS AND CAPTIONS
 ============================================================ */
 
 hr {
-    border-color: #B8D5E2;
+    border-color: #B8D5E2 !important;
 }
 
-.stCaption {
-    color: #627D98;
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #486581 !important;
 }
+
 
 /* ============================================================
-   DEVELOPER AVATARS
+   9. DEVELOPER AVATARS
 ============================================================ */
 
 .developer-avatar {
@@ -259,6 +265,7 @@ hr {
     border-radius: 50%;
     background-color: #DCEBFA;
     color: #174A7E !important;
+    -webkit-text-fill-color: #174A7E !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -268,8 +275,9 @@ hr {
     margin-bottom: 10px;
 }
 
+
 /* ============================================================
-   DEVELOPER ROLE BADGES
+   10. DEVELOPER ROLE BADGES
 ============================================================ */
 
 .developer-role {
@@ -284,111 +292,88 @@ hr {
 .lead-role {
     background-color: #D9F3E5 !important;
     color: #146B3A !important;
+    -webkit-text-fill-color: #146B3A !important;
     border: 1px solid #A8DFC0;
 }
 
 .member-role {
     background-color: #DCEBFA !important;
     color: #174A7E !important;
+    -webkit-text-fill-color: #174A7E !important;
     border: 1px solid #B5D1ED;
 }
 
-/* ============================================================
-   HOME PAGE TEXT VISIBILITY FIX
-============================================================ */
-
-/* All main page text */
-[data-testid="stAppViewContainer"] .stMarkdown,
-[data-testid="stAppViewContainer"] .stMarkdown p,
-[data-testid="stAppViewContainer"] .stMarkdown li,
-[data-testid="stAppViewContainer"] .stMarkdown strong,
-[data-testid="stAppViewContainer"] .stMarkdown span {
-    color: #334E68 !important;
-}
-
-/* Headings */
-[data-testid="stAppViewContainer"] h1,
-[data-testid="stAppViewContainer"] h2,
-[data-testid="stAppViewContainer"] h3,
-[data-testid="stAppViewContainer"] h4 {
-    color: #123B5D !important;
-}
-
-/* Subheaders and markdown bold text */
-[data-testid="stAppViewContainer"] strong,
-[data-testid="stAppViewContainer"] b {
-    color: #123B5D !important;
-}
-
-/* Success message */
-[data-testid="stAlert"] {
-    color: #123B5D !important;
-}
-
-/* Alert text */
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span,
-[data-testid="stAlert"] div {
-    color: #123B5D !important;
-}
-
-/* Captions */
-[data-testid="stAppViewContainer"] .stCaption,
-[data-testid="stAppViewContainer"] small {
-    color: #486581 !important;
-}
-
-/* Horizontal dividers */
-[data-testid="stAppViewContainer"] hr {
-    border-color: #B8D5E2 !important;
-}
-
-/* ============================================================
-   VISIBILITY FIX: SIDEBAR HEADINGS
-============================================================ */
-
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-}
 
 
 /* ============================================================
-   VISIBILITY FIX: HIGH / MEDIUM / LOW POTENTIAL BOXES
+   11. PREDICTION CATEGORY BOXES
 ============================================================ */
 
-/* All text inside success, warning and error boxes */
-[data-testid="stAlert"] *,
-[data-testid="stAlert"] h1,
-[data-testid="stAlert"] h2,
-[data-testid="stAlert"] h3,
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span {
+.st-key-high_potential {
+    background-color: #D9F3E5 !important;
+    border: 1px solid #A8DFC0 !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-medium_potential {
+    background-color: #FFF3CD !important;
+    border: 1px solid #F0D98C !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+.st-key-low_potential {
+    background-color: #FCE4E4 !important;
+    border: 1px solid #E8B5B5 !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+/* Category headings */
+.st-key-high_potential h1,
+.st-key-high_potential h2,
+.st-key-high_potential h3,
+.st-key-medium_potential h1,
+.st-key-medium_potential h2,
+.st-key-medium_potential h3,
+.st-key-low_potential h1,
+.st-key-low_potential h2,
+.st-key-low_potential h3 {
     color: #123B5D !important;
     -webkit-text-fill-color: #123B5D !important;
-}
-
-/* Make category headings clearly visible */
-[data-testid="stAlert"] h1,
-[data-testid="stAlert"] h2,
-[data-testid="stAlert"] h3 {
     font-weight: 700 !important;
 }
 
+/* Category descriptions */
+.st-key-high_potential p,
+.st-key-medium_potential p,
+.st-key-low_potential p {
+    color: #334E68 !important;
+    -webkit-text-fill-color: #334E68 !important;
+}
+
 
 /* ============================================================
-   VISIBILITY FIX: GROUNDWATER NAVIGATION INFO BOX
+   12. GROUNDWATER PREDICTION NAVIGATION BOX
 ============================================================ */
 
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] div {
+.st-key-prediction_navigation {
+    background-color: #DCEBFA !important;
+    border: 1px solid #B5D1ED !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+}
+
+/* Navigation message text */
+.st-key-prediction_navigation p,
+.st-key-prediction_navigation strong,
+.st-key-prediction_navigation span {
     color: #123B5D !important;
     -webkit-text-fill-color: #123B5D !important;
+    font-weight: 600 !important;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1210,36 +1195,43 @@ def home_page():
 
     st.divider()
 
+    
     st.header("Prediction Categories")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
 
-        st.success("### High Potential")
+        with st.container(border=True, key="high_potential"):
 
-        st.write(
-            "The model identifies the location "
-            "as having high groundwater potential."
-        )
+            st.subheader("High Potential")
+
+            st.write(
+                "The model identifies the location "
+                "as having high groundwater potential."
+            )
 
     with col2:
 
-        st.warning("### Medium Potential")
+        with st.container(border=True, key="medium_potential"):
 
-        st.write(
-            "The model identifies the location "
-            "as having medium groundwater potential."
-        )
+            st.subheader("Medium Potential")
+
+            st.write(
+                "The model identifies the location "
+                "as having medium groundwater potential."
+            )
 
     with col3:
 
-        st.error("### Low Potential")
+        with st.container(border=True, key="low_potential"):
 
-        st.write(
-            "The model identifies the location "
-            "as having low groundwater potential."
-        )
+            st.subheader("Low Potential")
+
+            st.write(
+                "The model identifies the location "
+                "as having low groundwater potential."
+            )
 
     st.divider()
 
