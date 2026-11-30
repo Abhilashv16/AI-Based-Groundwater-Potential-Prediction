@@ -293,6 +293,56 @@ hr {
     border: 1px solid #B5D1ED;
 }
 
+/* ============================================================
+   HOME PAGE TEXT VISIBILITY FIX
+============================================================ */
+
+/* All main page text */
+[data-testid="stAppViewContainer"] .stMarkdown,
+[data-testid="stAppViewContainer"] .stMarkdown p,
+[data-testid="stAppViewContainer"] .stMarkdown li,
+[data-testid="stAppViewContainer"] .stMarkdown strong,
+[data-testid="stAppViewContainer"] .stMarkdown span {
+    color: #334E68 !important;
+}
+
+/* Headings */
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4 {
+    color: #123B5D !important;
+}
+
+/* Subheaders and markdown bold text */
+[data-testid="stAppViewContainer"] strong,
+[data-testid="stAppViewContainer"] b {
+    color: #123B5D !important;
+}
+
+/* Success message */
+[data-testid="stAlert"] {
+    color: #123B5D !important;
+}
+
+/* Alert text */
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color: #123B5D !important;
+}
+
+/* Captions */
+[data-testid="stAppViewContainer"] .stCaption,
+[data-testid="stAppViewContainer"] small {
+    color: #486581 !important;
+}
+
+/* Horizontal dividers */
+[data-testid="stAppViewContainer"] hr {
+    border-color: #B8D5E2 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1220,10 +1270,6 @@ def home_page():
     )
 
 
-# ============================================================
-# 11. PREDICTION RESULT DISPLAY
-# ============================================================
-
 
 def display_prediction_result(result):
 
@@ -1378,7 +1424,6 @@ def display_prediction_result(result):
             "interpreted as calibrated confidence estimates "
             "unless probability calibration has been evaluated."
         )
-
 
 # ============================================================
 # 12. GROUNDWATER PREDICTION PAGE
