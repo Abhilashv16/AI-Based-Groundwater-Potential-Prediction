@@ -1,0 +1,172 @@
+{
+    "model": "LightGBM Classifier",
+    "dataset": "data\\processed\\feature_engineering\\groundwater_feature_engineered_2025.csv",
+    "target": "Groundwater_Level_Class",
+    "thresholds": {
+        "High": "<= 18.04",
+        "Medium": "> 18.04 and <= 40.53",
+        "Low": "> 40.53"
+    },
+    "training_period": "January-August 2025",
+    "validation_period": "September-October 2025",
+    "test_period": "November-December 2025",
+    "train_rows": 2577,
+    "validation_rows": 646,
+    "test_rows": 644,
+    "number_of_features": 17,
+    "features": [
+        "Latitude",
+        "Longitude",
+        "elevation_m",
+        "slope_degrees",
+        "month_sin",
+        "month_cos",
+        "gw_level_lag_1",
+        "gw_level_lag_2",
+        "gw_level_lag_3",
+        "gw_level_previous_change",
+        "gw_rolling_mean_3",
+        "gw_rolling_mean_6",
+        "gw_rolling_std_3",
+        "days_since_previous_measurement",
+        "rainfall_30d_total_mm",
+        "District",
+        "Block"
+    ],
+    "best_iteration": 128,
+    "overall_metrics": {
+        "Accuracy": 0.9301242236024845,
+        "Balanced Accuracy": 0.9252697435793785,
+        "Precision (Macro)": 0.9310647665392192,
+        "Precision (Weighted)": 0.9324566221283818,
+        "Recall (Macro)": 0.9252697435793785,
+        "Recall (Weighted)": 0.9301242236024845,
+        "F1 Score (Macro)": 0.9272567503388447,
+        "F1 Score (Weighted)": 0.9304566624014632
+    },
+    "classification_report": {
+        "High": {
+            "precision": 0.9379562043795621,
+            "recall": 0.9661654135338346,
+            "f1-score": 0.9518518518518518,
+            "support": 266.0
+        },
+        "Medium": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9086021505376344,
+            "f1-score": 0.8871391076115486,
+            "support": 186.0
+        },
+        "Low": {
+            "precision": 0.9885714285714285,
+            "recall": 0.9010416666666666,
+            "f1-score": 0.9427792915531336,
+            "support": 192.0
+        },
+        "accuracy": 0.9301242236024845,
+        "macro avg": {
+            "precision": 0.931064766539219,
+            "recall": 0.9252697435793785,
+            "f1-score": 0.9272567503388447,
+            "support": 644.0
+        },
+        "weighted avg": {
+            "precision": 0.9324566221283818,
+            "recall": 0.9301242236024845,
+            "f1-score": 0.9304566624014632,
+            "support": 644.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            257,
+            8,
+            1
+        ],
+        [
+            16,
+            169,
+            1
+        ],
+        [
+            1,
+            18,
+            173
+        ]
+    ],
+    "class_order": [
+        "High",
+        "Medium",
+        "Low"
+    ],
+    "feature_importance": [
+        {
+            "Feature": "gw_level_lag_1",
+            "Importance": 951
+        },
+        {
+            "Feature": "slope_degrees",
+            "Importance": 533
+        },
+        {
+            "Feature": "elevation_m",
+            "Importance": 478
+        },
+        {
+            "Feature": "gw_rolling_mean_3",
+            "Importance": 423
+        },
+        {
+            "Feature": "Longitude",
+            "Importance": 389
+        },
+        {
+            "Feature": "gw_level_previous_change",
+            "Importance": 363
+        },
+        {
+            "Feature": "gw_level_lag_3",
+            "Importance": 312
+        },
+        {
+            "Feature": "gw_rolling_std_3",
+            "Importance": 306
+        },
+        {
+            "Feature": "Latitude",
+            "Importance": 304
+        },
+        {
+            "Feature": "Block",
+            "Importance": 288
+        },
+        {
+            "Feature": "gw_rolling_mean_6",
+            "Importance": 259
+        },
+        {
+            "Feature": "gw_level_lag_2",
+            "Importance": 249
+        },
+        {
+            "Feature": "rainfall_30d_total_mm",
+            "Importance": 231
+        },
+        {
+            "Feature": "month_sin",
+            "Importance": 199
+        },
+        {
+            "Feature": "days_since_previous_measurement",
+            "Importance": 43
+        },
+        {
+            "Feature": "month_cos",
+            "Importance": 41
+        },
+        {
+            "Feature": "District",
+            "Importance": 7
+        }
+    ]
+}

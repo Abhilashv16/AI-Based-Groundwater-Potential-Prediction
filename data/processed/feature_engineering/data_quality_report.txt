@@ -1,0 +1,72 @@
+GROUNDWATER FEATURE ENGINEERING REPORT
+======================================================================
+Observations: 3867
+Unique stations: 327
+Total columns: 100
+Date range: 2025-01-01 00:00:00 to 2025-12-01 00:00:00
+Duplicate station/date records: 0
+Missing target values: 0
+
+MISSING VALUES BY FEATURE:
+satellite_coverage_status          3867
+satellite_sensor                   3867
+satellite_name                     3867
+satellite_product_id               3867
+band5                              3867
+band4                              3867
+band3                              3867
+band2                              3867
+NDWI                               3867
+NDVI                               3867
+NDMI                               3867
+nir_minus_swir                     3867
+nir_minus_red                      3867
+nir_swir_ratio                     3867
+nir_red_ratio                      3867
+green_red_ratio                    3867
+rainfall_7d_max_mm_hr              2902
+rainfall_7d_total_mm               2902
+rainfall_3d_max_mm_hr              2902
+rainfall_3d_mean_mm_hr             2902
+rainfall_30d_max_mm_hr             2902
+rainfall_1d_total_mm               2902
+rainfall_1d_max_mm_hr              2902
+rainfall_1d_mean_mm_hr             2902
+rainfall_7d_mean_mm_hr             2902
+rainfall_30d_mean_mm_hr            2902
+rainfall_30d_total_mm              2902
+rainfall_3d_total_mm               2902
+gw_rolling_mean_6                   977
+gw_level_lag_3                      977
+gw_level_lag_2                      652
+gw_level_previous_change            652
+gw_rolling_mean_3                   652
+gw_rolling_std_3                    652
+days_since_previous_measurement     327
+gw_level_lag_1                      327
+satellite_acquisition_date          324
+satellite_match_distance_m          324
+slope_degrees                       240
+dem_match_distance_m                240
+elevation_m                         240
+elevation_slope_interaction         240
+slope_log1p                         240
+slope_class                         240
+slope_radians                       240
+elevation_centered_m                240
+elevation_km                        240
+slope_tangent                       240
+
+MODELLING NOTES:
+1. No arbitrary imputation has been performed.
+2. Missing source coverage remains missing.
+3. Historical groundwater features use earlier observations only.
+4. Ground Water Level is the prediction target.
+5. Exclude current target-derived columns from predictors.
+6. Station Code is an identifier, not a numeric predictor.
+7. Use spatial/grouped and chronological validation.
+8. Fit imputers and scalers on training data only.
+9. Verify satellite band mapping and NoData metadata.
+10. Verify rainfall hourly interval semantics.
+
+Output file: C:\Users\abhil\OneDrive\Desktop\ai based groundwater potential prediction\data\processed\feature_engineering\groundwater_feature_engineered_2025.csv
