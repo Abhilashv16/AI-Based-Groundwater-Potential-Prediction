@@ -45,13 +45,31 @@ st.markdown("""
 <style>
 
 /* ============================================================
+   0. FORCE LIGHT SCHEME (stops dark-mode browsers/themes from
+      turning text white on the light backgrounds below)
+============================================================ */
+
+:root,
+.stApp {
+    color-scheme: light !important;
+}
+
+
+/* ============================================================
    1. MAIN APPLICATION
 ============================================================ */
 
 .stApp,
 [data-testid="stAppViewContainer"],
-[data-testid="stHeader"] {
+[data-testid="stMain"],
+[data-testid="stHeader"],
+[data-testid="stBottom"] {
     background-color: #EAF4F8 !important;
+}
+
+[data-testid="stHeader"] * {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
 }
 
 .block-container {
@@ -64,20 +82,32 @@ st.markdown("""
    2. SIDEBAR
 ============================================================ */
 
-[data-testid="stSidebar"] {
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div,
+[data-testid="stSidebarContent"] {
     background-color: #102A43 !important;
 }
 
-/* All sidebar headings and text */
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4,
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] span,
+[data-testid="stSidebar"] div,
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #2F5575 !important;
+}
+
+[data-testid="stSidebar"] svg {
+    fill: #FFFFFF !important;
+    color: #FFFFFF !important;
 }
 
 /* Sidebar navigation */
@@ -91,6 +121,20 @@ st.markdown("""
     background-color: transparent !important;
     border-radius: 8px;
     padding: 8px;
+    transition: background-color 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: #1D4466 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background-color: #087E8B !important;
+}
+
+/* Radio circle */
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
+    border-color: #FFFFFF !important;
 }
 
 
@@ -101,13 +145,18 @@ st.markdown("""
 [data-testid="stAppViewContainer"] h1,
 [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3,
-[data-testid="stAppViewContainer"] h4 {
+[data-testid="stAppViewContainer"] h4,
+[data-testid="stAppViewContainer"] h5,
+[data-testid="stAppViewContainer"] h6 {
     color: #123B5D !important;
     -webkit-text-fill-color: #123B5D !important;
 }
 
 [data-testid="stAppViewContainer"] p,
-[data-testid="stAppViewContainer"] li {
+[data-testid="stAppViewContainer"] li,
+[data-testid="stAppViewContainer"] ol,
+[data-testid="stAppViewContainer"] ul,
+[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] {
     color: #334E68 !important;
     -webkit-text-fill-color: #334E68 !important;
 }
@@ -118,16 +167,33 @@ st.markdown("""
     -webkit-text-fill-color: #123B5D !important;
 }
 
+[data-testid="stAppViewContainer"] a {
+    color: #087E8B !important;
+    -webkit-text-fill-color: #087E8B !important;
+}
+
+[data-testid="stAppViewContainer"] a:hover {
+    color: #05616B !important;
+    -webkit-text-fill-color: #05616B !important;
+}
+
 
 /* ============================================================
    4. CARDS AND CONTAINERS
 ============================================================ */
 
-[data-testid="stVerticalBlockBorderWrapper"] {
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stForm"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #D5E5ED;
+    border: 1px solid #D5E5ED !important;
     border-radius: 12px;
     padding: 12px;
+}
+
+/* Nested containers should not stack extra borders/padding */
+[data-testid="stVerticalBlockBorderWrapper"]
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: transparent !important;
 }
 
 
@@ -184,43 +250,85 @@ st.markdown("""
 .stNumberInput input,
 .stTextArea textarea,
 .stDateInput input,
-[data-baseweb="input"] input {
+[data-baseweb="input"],
+[data-baseweb="input"] input,
+[data-baseweb="base-input"] {
     background-color: #FFFFFF !important;
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
-    border: 1px solid #9BB7C8 !important;
+    border-color: #9BB7C8 !important;
     border-radius: 6px;
 }
 
+[data-baseweb="input"] {
+    border: 1px solid #9BB7C8 !important;
+}
+
+/* Selectbox */
 [data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     color: #000000 !important;
+    border-color: #9BB7C8 !important;
 }
 
 [data-baseweb="select"] input,
-[data-baseweb="select"] span {
+[data-baseweb="select"] span,
+[data-baseweb="select"] div {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
 }
 
-[data-baseweb="menu"] {
+[data-baseweb="select"] svg {
+    fill: #123B5D !important;
+    color: #123B5D !important;
+}
+
+/* Dropdown popover (rendered outside the app container) */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[data-baseweb="menu"] ul {
     background-color: #FFFFFF !important;
 }
 
-[data-baseweb="menu"] * {
+[data-baseweb="menu"] *,
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] li * {
     color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
 }
 
+[data-baseweb="menu"] li:hover,
+[data-baseweb="menu"] [aria-selected="true"] {
+    background-color: #DCEBFA !important;
+}
+
+/* Number input +/- buttons */
 .stNumberInput button {
-    color: #000000 !important;
+    color: #123B5D !important;
     background-color: #FFFFFF !important;
+    border-color: #9BB7C8 !important;
 }
 
+.stNumberInput button svg {
+    fill: #123B5D !important;
+    color: #123B5D !important;
+}
+
+.stNumberInput button:hover {
+    background-color: #DCEBFA !important;
+}
+
+/* Widget labels */
 .stTextInput label,
 .stNumberInput label,
 .stSelectbox label,
-.stTextArea label {
+.stTextArea label,
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] * {
     color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+    font-weight: 600;
 }
 
 
@@ -235,14 +343,34 @@ st.markdown("""
     border-radius: 10px;
 }
 
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    color: #486581 !important;
+    -webkit-text-fill-color: #486581 !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+}
+
 [data-testid="stDataFrame"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D5E5ED;
+    border-radius: 10px;
+}
+
+/* Charts / maps */
+[data-testid="stArrowVegaLiteChart"],
+[data-testid="stDeckGlJsonChart"] {
     background-color: #FFFFFF !important;
     border-radius: 10px;
 }
 
 
 /* ============================================================
-   8. DIVIDERS AND CAPTIONS
+   8. DIVIDERS, CAPTIONS, ALERTS AND SPINNER
 ============================================================ */
 
 hr {
@@ -250,8 +378,32 @@ hr {
 }
 
 .stCaption,
-[data-testid="stCaptionContainer"] {
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] * {
     color: #486581 !important;
+    -webkit-text-fill-color: #486581 !important;
+}
+
+[data-testid="stSpinner"],
+[data-testid="stSpinner"] * {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+}
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+[data-testid="stAlert"] *,
+[data-testid="stException"] * {
+    color: #5C1A1A !important;
+    -webkit-text-fill-color: #5C1A1A !important;
+}
+
+/* Badges (st.badge) keep their own colors */
+[data-testid="stBadge"],
+[data-testid="stBadge"] * {
+    -webkit-text-fill-color: currentColor !important;
 }
 
 
@@ -304,30 +456,40 @@ hr {
 }
 
 
-
 /* ============================================================
    11. PREDICTION CATEGORY BOXES
 ============================================================ */
 
-.st-key-high_potential {
+.st-key-high_potential,
+.st-key-high_potential[data-testid="stVerticalBlockBorderWrapper"] {
     background-color: #D9F3E5 !important;
     border: 1px solid #A8DFC0 !important;
     border-radius: 10px !important;
     padding: 18px !important;
 }
 
-.st-key-medium_potential {
+.st-key-medium_potential,
+.st-key-medium_potential[data-testid="stVerticalBlockBorderWrapper"] {
     background-color: #FFF3CD !important;
     border: 1px solid #F0D98C !important;
     border-radius: 10px !important;
     padding: 18px !important;
 }
 
-.st-key-low_potential {
+.st-key-low_potential,
+.st-key-low_potential[data-testid="stVerticalBlockBorderWrapper"] {
     background-color: #FCE4E4 !important;
     border: 1px solid #E8B5B5 !important;
     border-radius: 10px !important;
     padding: 18px !important;
+}
+
+/* Inner wrappers must not paint white over the colored box */
+.st-key-high_potential [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-medium_potential [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-low_potential [data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: transparent !important;
+    border: none !important;
 }
 
 /* Category headings */
@@ -358,14 +520,14 @@ hr {
    12. GROUNDWATER PREDICTION NAVIGATION BOX
 ============================================================ */
 
-.st-key-prediction_navigation {
+.st-key-prediction_navigation,
+.st-key-prediction_navigation[data-testid="stVerticalBlockBorderWrapper"] {
     background-color: #DCEBFA !important;
     border: 1px solid #B5D1ED !important;
     border-radius: 10px !important;
     padding: 18px !important;
 }
 
-/* Navigation message text */
 .st-key-prediction_navigation p,
 .st-key-prediction_navigation strong,
 .st-key-prediction_navigation span {
@@ -376,9 +538,6 @@ hr {
 
 </style>
 """, unsafe_allow_html=True)
-
-
-
 # ============================================================
 # 3. MODEL LOADING
 # ============================================================
