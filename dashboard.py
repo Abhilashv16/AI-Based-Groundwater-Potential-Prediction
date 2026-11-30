@@ -343,6 +343,52 @@ hr {
     border-color: #B8D5E2 !important;
 }
 
+/* ============================================================
+   VISIBILITY FIX: SIDEBAR HEADINGS
+============================================================ */
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+
+/* ============================================================
+   VISIBILITY FIX: HIGH / MEDIUM / LOW POTENTIAL BOXES
+============================================================ */
+
+/* All text inside success, warning and error boxes */
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] h1,
+[data-testid="stAlert"] h2,
+[data-testid="stAlert"] h3,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+}
+
+/* Make category headings clearly visible */
+[data-testid="stAlert"] h1,
+[data-testid="stAlert"] h2,
+[data-testid="stAlert"] h3 {
+    font-weight: 700 !important;
+}
+
+
+/* ============================================================
+   VISIBILITY FIX: GROUNDWATER NAVIGATION INFO BOX
+============================================================ */
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div {
+    color: #123B5D !important;
+    -webkit-text-fill-color: #123B5D !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
