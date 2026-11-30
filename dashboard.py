@@ -1375,6 +1375,8 @@ def home_page():
 
         It is designed for efficient training and
         prediction on structured inputs.
+        
+        Currently only available for 327 stations near the bangalore region.
         """
     )
 
