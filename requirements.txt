@@ -1,0 +1,7 @@
+if (!(Test-Path requirements.txt)) {
+    New-Item requirements.txt -ItemType File
+}
+
+if (!(Select-String -Path requirements.txt -Pattern "^joblib$" -Quiet)) {
+    Add-Content requirements.txt "joblib"
+}
