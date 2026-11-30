@@ -1224,44 +1224,34 @@ def home_page():
 # 11. PREDICTION RESULT DISPLAY
 # ============================================================
 
+
 def display_prediction_result(result):
 
     st.divider()
 
     st.subheader("Prediction Result")
-
     prediction = result["prediction"]
 
     color_map = {
-        "High": "success",
-        "Medium": "warning",
-        "Low": "error"
+        "High": "green",
+        "Medium": "orange",
+        "Low": "red"
     }
 
-    status = color_map.get(
-        prediction,
-        "info"
-    )
+    prediction_color = color_map.get(prediction, "gray")
 
-    message = (
-        f"Predicted Groundwater Potential: {prediction}"
-    )
+    with st.container(border=True):
 
-    if status == "success":
+        st.subheader("Prediction Result")
 
-        st.success(message)
+        st.badge(
+            f"{prediction} Groundwater Potential",
+            color=prediction_color
+        )
 
-    elif status == "warning":
-
-        st.warning(message)
-
-    elif status == "error":
-
-        st.error(message)
-
-    else:
-
-        st.info(message)
+        st.write(
+            f"Predicted Groundwater Potential: **{prediction}**"
+        )
 
     st.metric(
         "Prediction Date",
@@ -1365,22 +1355,29 @@ def display_prediction_result(result):
 
     st.divider()
 
-    st.warning(
-        """
-        **Prediction Limitation**
+    with st.container(border=True):
 
-        This estimate uses the nearest available reference
-        location to support prediction.
+        st.badge(
+            "Prediction Limitation",
+            color="orange"
+        )
 
-        It is a model-generated classification and
-        should not be treated as a direct field assessment.
+        st.write(
+            "This estimate uses the nearest available reference "
+            "location to support prediction."
+        )
 
-        The displayed class probabilities are the model's
-        predicted probabilities. They should not be
-        interpreted as calibrated confidence estimates
-        unless probability calibration has been evaluated.
-        """
-    )
+        st.write(
+            "It is a model-generated classification and should "
+            "not be treated as a direct field assessment."
+        )
+
+        st.write(
+            "The displayed class probabilities are the model's "
+            "predicted probabilities. They should not be "
+            "interpreted as calibrated confidence estimates "
+            "unless probability calibration has been evaluated."
+        )
 
 
 # ============================================================
