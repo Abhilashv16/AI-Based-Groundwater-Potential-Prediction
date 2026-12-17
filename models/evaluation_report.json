@@ -99,6 +99,11 @@
         "Medium",
         "Low"
     ],
+    "model_class_order": [
+        "High",
+        "Low",
+        "Medium"
+    ],
     "feature_importance": [
         {
             "Feature": "gw_level_lag_1",

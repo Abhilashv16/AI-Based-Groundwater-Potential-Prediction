@@ -16,6 +16,11 @@ from sklearn.metrics import (
     recall_score,
 )
 
+
+# ============================================================
+# 1. CONFIGURATION
+# ============================================================
+
 DATA_PATH = Path(
     "data/processed/feature_engineering/"
     "groundwater_feature_engineered_2025.csv"
@@ -32,6 +37,11 @@ HIGH_THRESHOLD = 18.04
 MEDIUM_THRESHOLD = 40.53
 
 CLASS_ORDER = ["High", "Medium", "Low"]
+
+
+# ============================================================
+# 2. LOAD DATASET
+# ============================================================
 
 print("\nLoading groundwater integrated dataset")
 
@@ -80,6 +90,9 @@ if df.duplicated(
     raise ValueError("Duplicate station/date records found.")
 
 
+# ============================================================
+# 3. CLASSIFICATION
+# ============================================================
 
 def classify_groundwater(value):
     if value <= HIGH_THRESHOLD:
@@ -94,6 +107,9 @@ df["Groundwater_Level_Class"] = (
 )
 
 
+# ============================================================
+# 4. FEATURE ENGINEERING
+# ============================================================
 
 grouped = df.groupby("Station Code", sort=False)
 
@@ -145,6 +161,11 @@ df["month_cos"] = np.cos(
     2 * np.pi * df["month"] / 12
 )
 
+
+# ============================================================
+# 5. FEATURE SELECTION
+# ============================================================
+
 numerical_features = [
     "Latitude",
     "Longitude",
@@ -172,9 +193,15 @@ feature_columns = numerical_features + categorical_features
 for col in numerical_features:
     df[col] = pd.to_numeric(df[col], errors="coerce")
 
+
+# ============================================================
+# 6. CATEGORICAL ENCODING
+# ============================================================
+
 category_levels = {}
 
 for col in categorical_features:
+
     category_levels[col] = sorted(
         df[col].dropna().astype(str).unique().tolist()
     )
@@ -184,8 +211,14 @@ for col in categorical_features:
         categories=category_levels[col]
     )
 
+
 X = df[feature_columns].copy()
 y = df["Groundwater_Level_Class"].copy()
+
+
+# ============================================================
+# 7. TRAIN / VALIDATION / TEST SPLIT
+# ============================================================
 
 train_mask = df["month"].between(1, 8)
 valid_mask = df["month"].between(9, 10)
@@ -209,6 +242,11 @@ for name, target in [
         raise ValueError(
             f"{name} partition does not contain all three classes."
         )
+
+
+# ============================================================
+# 8. TRAIN INITIAL LIGHTGBM MODEL
+# ============================================================
 
 print("\nTraining LightGBM")
 
@@ -245,6 +283,11 @@ best_iteration = model.best_iteration_
 
 print("\nBest iteration:", best_iteration)
 
+
+# ============================================================
+# 9. FINAL TRAINING DATA
+# ============================================================
+
 X_final_train = pd.concat([X_train, X_valid])
 y_final_train = pd.concat([y_train, y_valid])
 
@@ -272,6 +315,10 @@ final_model.fit(
 )
 
 
+# ============================================================
+# 10. TEST PREDICTIONS
+# ============================================================
+
 predictions = final_model.predict(X_test)
 
 accuracy = accuracy_score(y_test, predictions)
@@ -281,44 +328,53 @@ balanced_accuracy = balanced_accuracy_score(
 )
 
 precision_macro = precision_score(
-    y_test, predictions,
+    y_test,
+    predictions,
     average="macro",
     zero_division=0,
 )
 
 precision_weighted = precision_score(
-    y_test, predictions,
+    y_test,
+    predictions,
     average="weighted",
     zero_division=0,
 )
 
 recall_macro = recall_score(
-    y_test, predictions,
+    y_test,
+    predictions,
     average="macro",
     zero_division=0,
 )
 
 recall_weighted = recall_score(
-    y_test, predictions,
+    y_test,
+    predictions,
     average="weighted",
     zero_division=0,
 )
 
 f1_macro = f1_score(
-    y_test, predictions,
+    y_test,
+    predictions,
     average="macro",
     zero_division=0,
 )
 
 f1_weighted = f1_score(
-    y_test, predictions,
+    y_test,
+    predictions,
     average="weighted",
     zero_division=0,
 )
 
 
-print("OVERALL MODEL PERFORMANCE")
+# ============================================================
+# 11. EVALUATION METRICS
+# ============================================================
 
+print("\nOVERALL MODEL PERFORMANCE")
 
 metrics = {
     "Accuracy": accuracy,
@@ -334,6 +390,7 @@ metrics = {
 for name, value in metrics.items():
     print(f"{name}: {value:.4f}")
 
+
 report = classification_report(
     y_test,
     predictions,
@@ -341,7 +398,6 @@ report = classification_report(
     output_dict=True,
     zero_division=0,
 )
-
 
 cm = confusion_matrix(
     y_test,
@@ -355,9 +411,13 @@ cm_df = pd.DataFrame(
     columns=[f"Predicted {c}" for c in CLASS_ORDER],
 )
 
-print("CONFUSION MATRIX")
-
+print("\nCONFUSION MATRIX")
 print(cm_df)
+
+
+# ============================================================
+# 12. FEATURE IMPORTANCE
+# ============================================================
 
 importance = pd.DataFrame({
     "Feature": feature_columns,
@@ -368,45 +428,116 @@ importance = pd.DataFrame({
 )
 
 
+# ============================================================
+# 13. SHAP BACKGROUND DATA
+# ============================================================
+
+print("\nPreparing SHAP background data")
+
+if X_final_train.empty:
+    raise ValueError(
+        "Final training dataset is empty. "
+        "Cannot create SHAP background data."
+    )
+
+# Use the same final training data that trained final_model.
+# A representative sample is sufficient for SHAP background data.
+# Sampling preserves the DataFrame's categorical dtypes.
+
+shap_background = X_final_train.sample(
+    n=min(100, len(X_final_train)),
+    random_state=42,
+).copy()
+
+# Preserve the actual class order used internally by LightGBM.
+model_class_order = [
+    str(class_name) for class_name in final_model.classes_
+]
+
+print("SHAP background samples:", len(shap_background))
+print("SHAP background features:", len(shap_background.columns))
+print("Model class order:", model_class_order)
+
+
+# ============================================================
+# 14. SAVE MODEL BUNDLE
+# ============================================================
+
 bundle = {
     "model": final_model,
+
+    # Feature information
     "features": feature_columns,
     "categorical_features": categorical_features,
     "category_levels": category_levels,
+
+    # Keep the existing reporting class order.
     "class_order": CLASS_ORDER,
+
+    # Actual order used by the trained model.
+    "model_class_order": model_class_order,
+
+    # Classification thresholds
     "thresholds": {
         "high_max": HIGH_THRESHOLD,
         "medium_max": MEDIUM_THRESHOLD,
     },
+
+    # SHAP background dataset
+    "shap_background": shap_background,
+
+    # Training metadata
+    "best_iteration": int(best_iteration or 0),
 }
 
 joblib.dump(bundle, MODEL_PATH)
+
+print("\nModel and SHAP metadata saved successfully.")
+print("Model path:", MODEL_PATH)
+print("Features:", len(feature_columns))
+print("Classes:", model_class_order)
+print("SHAP background samples:", len(shap_background))
+
+
+# ============================================================
+# 15. SAVE EVALUATION REPORT
+# ============================================================
 
 report_data = {
     "model": "LightGBM Classifier",
     "dataset": str(DATA_PATH),
     "target": "Groundwater_Level_Class",
+
     "thresholds": {
         "High": f"<= {HIGH_THRESHOLD}",
         "Medium": f"> {HIGH_THRESHOLD} and <= {MEDIUM_THRESHOLD}",
         "Low": f"> {MEDIUM_THRESHOLD}",
     },
+
     "training_period": "January-August 2025",
     "validation_period": "September-October 2025",
     "test_period": "November-December 2025",
+
     "train_rows": int(len(X_train)),
     "validation_rows": int(len(X_valid)),
     "test_rows": int(len(X_test)),
+
     "number_of_features": len(feature_columns),
     "features": feature_columns,
+
     "best_iteration": int(best_iteration or 0),
+
     "overall_metrics": {
         key: float(value)
         for key, value in metrics.items()
     },
+
     "classification_report": report,
     "confusion_matrix": cm.tolist(),
+
     "class_order": CLASS_ORDER,
+    "model_class_order": model_class_order,
+
     "feature_importance": importance.to_dict(
         orient="records"
     ),
@@ -414,6 +545,11 @@ report_data = {
 
 with open(REPORT_PATH, "w", encoding="utf-8") as f:
     json.dump(report_data, f, indent=4)
+
+
+# ============================================================
+# 16. SAVE TEST PREDICTIONS
+# ============================================================
 
 test_output = df.loc[
     test_mask,
@@ -432,6 +568,11 @@ test_output.to_csv(
     index=False,
 )
 
+
+# ============================================================
+# 17. SAVE CONFUSION MATRIX AND FEATURE IMPORTANCE
+# ============================================================
+
 cm_df.to_csv(
     MODEL_DIR / "confusion_matrix.csv"
 )
@@ -441,6 +582,15 @@ importance.to_csv(
     index=False,
 )
 
+
+# ============================================================
+# 18. FINAL OUTPUT
+# ============================================================
+
+print("\nTRAINING COMPLETED")
+
 print("Model:", MODEL_PATH)
+print("Evaluation report:", REPORT_PATH)
 print("Test predictions:", PREDICTIONS_PATH)
 print("Confusion matrix:", MODEL_DIR / "confusion_matrix.csv")
+print("Feature importance:", MODEL_DIR / "feature_importance.csv")

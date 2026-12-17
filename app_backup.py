@@ -4,7 +4,7 @@ import joblib
 import streamlit as st
 import numpy as np
 import pandas as pd
-
+from xai.explainability import GroundwaterSHAP
 
 # ============================================================
 # 1. CONFIGURATION
@@ -655,15 +655,19 @@ hr {
 # ============================================================
 
 def find_model(obj, visited=None):
+    """Recursively locate a trained classifier. NOT cached."""
 
     if visited is None:
         visited = set()
 
-    if id(obj) in visited:
+    obj_id = id(obj)
+
+    if obj_id in visited:
         return None
 
-    visited.add(id(obj))
+    visited.add(obj_id)
 
+    # Identify trained classifier
     if (
         callable(getattr(obj, "predict", None))
         and callable(getattr(obj, "predict_proba", None))
@@ -671,6 +675,7 @@ def find_model(obj, visited=None):
     ):
         return obj
 
+    # Search dictionary values
     if isinstance(obj, dict):
 
         preferred_keys = [
@@ -681,27 +686,21 @@ def find_model(obj, visited=None):
         ]
 
         for key in preferred_keys:
-
             if key in obj:
-
                 result = find_model(obj[key], visited)
-
                 if result is not None:
                     return result
 
         for value in obj.values():
-
             result = find_model(value, visited)
-
             if result is not None:
                 return result
 
+    # Search lists and tuples
     elif isinstance(obj, (list, tuple)):
 
         for value in obj:
-
             result = find_model(value, visited)
-
             if result is not None:
                 return result
 
@@ -714,7 +713,7 @@ def load_model():
     if not MODEL_PATH.exists():
 
         raise FileNotFoundError(
-            "Model file could not be located."
+            f"Model file not found: {MODEL_PATH}"
         )
 
     saved_object = joblib.load(MODEL_PATH)
@@ -727,7 +726,64 @@ def load_model():
             "Unable to load a compatible trained classifier."
         )
 
-    return model
+    if isinstance(saved_object, dict):
+
+        background_data = saved_object.get(
+            "shap_background"
+        )
+
+        feature_names = saved_object.get(
+            "features"
+        )
+
+    else:
+
+        background_data = None
+        feature_names = None
+
+    if feature_names is None:
+
+        feature_names = get_model_features(model)
+
+    shap_explainer = None
+    shap_error = None
+
+    if background_data is not None:
+
+        try:
+
+            background_data = pd.DataFrame(
+                background_data
+            ).copy()
+
+            background_data = background_data[
+                feature_names
+            ]
+
+            shap_explainer = GroundwaterSHAP(
+                model=model,
+                background_data=background_data,
+                feature_names=feature_names
+            )
+
+        except Exception as error:
+
+            shap_error = str(error)
+
+    else:
+
+        shap_error = (
+            "SHAP background data is missing. "
+            "Retrain the model using the updated train.py."
+        )
+
+    return (
+        model,
+        shap_explainer,
+        background_data,
+        shap_error
+    )
+
 
 
 # ============================================================
@@ -1237,6 +1293,7 @@ def predict_groundwater(
         for label, probability in zip(classes, probabilities)
     }
 
+    
     if not np.isclose(
         sum(probability_dict.values()),
         1.0,
@@ -1255,9 +1312,13 @@ def predict_groundwater(
 
         "distance_km": distance_km,
 
-        "reference_latitude": float(nearest_station["Latitude"]),
+        "reference_latitude": float(
+            nearest_station["Latitude"]
+        ),
 
-        "reference_longitude": float(nearest_station["Longitude"]),
+        "reference_longitude": float(
+            nearest_station["Longitude"]
+        ),
 
         "prediction_date": prediction_date,
 
@@ -1267,8 +1328,11 @@ def predict_groundwater(
 
         "selected_district": district,
 
-        "selected_block": block
+        "selected_block": block,
+
+        "model_input": X_input.copy()
     }
+
 
 
 # ============================================================
@@ -1659,13 +1723,221 @@ def display_prediction_result(result):
             "interpreted as calibrated confidence estimates "
             "unless probability calibration has been evaluated."
         )
+# ============================================================
+# SHAP EXPLAINABILITY
+# ============================================================
 
+def display_shap_explanation(
+    result,
+    shap_explainer,
+    background_data,
+    shap_error=None
+):
+
+    st.divider()
+
+    st.header("Model Explainability (SHAP)")
+
+    st.write(
+        "SHAP explains how the input environmental and "
+        "geographical features influence the model prediction."
+    )
+
+    if shap_explainer is None:
+
+        st.warning(
+            "SHAP explanations are currently unavailable."
+        )
+
+        if shap_error:
+            st.caption(shap_error)
+
+        return
+
+    try:
+
+        prediction_data = result["model_input"]
+
+        prediction = result["prediction"]
+
+        model_classes = [
+            str(label)
+            for label in shap_explainer.model.classes_
+        ]
+
+        if prediction not in model_classes:
+
+            st.warning(
+                "Unable to match the predicted class "
+                "with the model's class order."
+            )
+
+            return
+
+        class_index = model_classes.index(prediction)
+
+        # ----------------------------------------------------
+        # 1. GLOBAL FEATURE IMPORTANCE
+        # ----------------------------------------------------
+
+        st.subheader("1. Global Feature Importance")
+
+        st.caption(
+            "Average absolute SHAP values across the training "
+            "background dataset. Higher values indicate greater "
+            "influence on model output."
+        )
+
+        global_importance = shap_explainer.global_importance(
+            background_data
+        )
+
+        st.dataframe(
+            global_importance.style.format({
+                "Importance": "{:.6f}"
+            }),
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.bar_chart(
+            global_importance.set_index("Feature")["Importance"],
+            horizontal=True
+        )
+
+        # ----------------------------------------------------
+        # 2. INDIVIDUAL PREDICTION EXPLANATION
+        # ----------------------------------------------------
+
+        st.divider()
+
+        st.subheader("2. Individual Prediction Explanation")
+
+        st.write(
+            f"Predicted class: **{prediction} Groundwater Potential**"
+        )
+
+        local_explanation = shap_explainer.local_explanation(
+            prediction_data,
+            class_index=class_index
+        )
+
+        st.dataframe(
+            local_explanation[
+                [
+                    "Feature",
+                    "Feature Value",
+                    "SHAP Value",
+                    "Impact"
+                ]
+            ].style.format({
+                "SHAP Value": "{:.6f}"
+            }),
+            use_container_width=True,
+            hide_index=True
+        )
+
+        # ----------------------------------------------------
+        # 3. POSITIVE AND NEGATIVE CONTRIBUTIONS
+        # ----------------------------------------------------
+
+        st.divider()
+
+        st.subheader("3. Feature Contribution Analysis")
+
+        positive = local_explanation[
+            local_explanation["SHAP Value"] > 0
+        ]
+
+        negative = local_explanation[
+            local_explanation["SHAP Value"] < 0
+        ]
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            st.markdown("**Positive Contributions**")
+
+            if not positive.empty:
+
+                st.dataframe(
+                    positive[
+                        ["Feature", "SHAP Value"]
+                    ].style.format({
+                        "SHAP Value": "{:.6f}"
+                    }),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+            else:
+                st.info("No positive contributions.")
+
+        with col2:
+
+            st.markdown("**Negative Contributions**")
+
+            if not negative.empty:
+
+                st.dataframe(
+                    negative[
+                        ["Feature", "SHAP Value"]
+                    ].style.format({
+                        "SHAP Value": "{:.6f}"
+                    }),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+            else:
+                st.info("No negative contributions.")
+
+        # ----------------------------------------------------
+        # 4. LOCAL CONTRIBUTION CHART
+        # ----------------------------------------------------
+
+        st.divider()
+
+        st.subheader("4. Individual SHAP Contribution Chart")
+
+        chart_data = (
+            local_explanation
+            .sort_values("SHAP Value")
+            .set_index("Feature")["SHAP Value"]
+        )
+
+        st.bar_chart(
+            chart_data,
+            horizontal=True
+        )
+
+        st.caption(
+            "Positive SHAP values increase the selected class's "
+            "raw model score. Negative SHAP values decrease it. "
+            "These values do not represent direct changes in "
+            "groundwater level or probability percentages."
+        )
+
+    except Exception as error:
+
+        st.error(
+            "Unable to generate SHAP explanations."
+        )
+
+        st.caption(f"Technical details: {error}")
 
 # ============================================================
 # 12. GROUNDWATER PREDICTION PAGE
 # ============================================================
 
-def prediction_page(model, df):
+def prediction_page(
+    model,
+    df,
+    shap_explainer=None,
+    background_data=None,
+    shap_error=None
+):
 
     st.title("Groundwater Potential Prediction")
 
@@ -1758,10 +2030,10 @@ def prediction_page(model, df):
                 )
 
     if "prediction_result" in st.session_state:
-
-        display_prediction_result(
-            st.session_state["prediction_result"]
-        )
+        result = st.session_state["prediction_result"]
+        display_prediction_result(result)
+        display_shap_explanation(
+            result=result,shap_explainer=shap_explainer,background_data=background_data,shap_error=shap_error)
 
 
 # ============================================================
@@ -1987,7 +2259,12 @@ def main():
 
     try:
 
-        model = load_model()
+        (
+            model,
+            shap_explainer,
+            background_data,
+            shap_error
+        ) = load_model()
 
         df = load_dataset()
 
@@ -1998,17 +2275,18 @@ def main():
             "Please check the model and application configuration."
         )
 
-        st.caption(
-            f"Technical details: {error}"
-        )
+        st.caption(f"Technical details: {error}")
 
         st.stop()
 
     if page == "Groundwater Prediction":
 
         prediction_page(
-            model,
-            df
+            model=model,
+            df=df,
+            shap_explainer=shap_explainer,
+            background_data=background_data,
+            shap_error=shap_error
         )
 
 
