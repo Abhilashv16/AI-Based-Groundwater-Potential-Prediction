@@ -3,4 +3,8 @@ joblib
 numpy
 pandas
 lightgbm
-scikit-learn
+scikit-learn==1.9.1
+shap
+folium
+streamlit-folium
+streamlit-js-eval
