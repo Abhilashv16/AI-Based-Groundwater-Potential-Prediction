@@ -1408,10 +1408,6 @@ def developers_page():
 
     st.divider()
 
-    st.caption(
-        "Developed as an academic project."
-    )
-
 
 # ============================================================
 # 14. MAIN APPLICATION
